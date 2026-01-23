@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import Search from "./Components/Search";
 import MovieCard from "./Components/MovieCard";
+import Spinner from "./Components/Spinner";
 
 
-let API_Key= import.meta.env.API_KEY;
+let API_Key= import.meta.env.API_KEY || "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJlOGM5NzE4Zjc1Zjg4NGIxNWQ0ZTEzOTQ0MDdlOGE5OCIsIm5iZiI6MTc2ODUyMjI2MS4xMDYsInN1YiI6IjY5Njk4MjE1ZTk1MWM3MjYzOGFmMDM3NiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.oIt24lfTy4wT5TAFbJ6FNANlgnPeTW63_cO89At22HM";
 
 let API_BASE = `https://api.themoviedb.org/3`;
 
@@ -38,7 +39,6 @@ const App = () => {
       let data = await response.json()
       setMovieList(data.results || [])
 
-      console.log(data)
       
     }catch(error) {
       console.log(error);
@@ -78,13 +78,17 @@ console.log(movieList);
       <section className="section">
         <h2 className="mb-5">All movies</h2>
 
-      <div className="all-movies">
+        {
+          loader ?
+          <Spinner />
+          : console.log("hello")
+        }
 
-        <ul>
-        {movieList.map((el) => <MovieCard key={el.id} el={el} />)}
-        </ul>
-      
-       </div>
+        <div className="all-movies">
+          <ul>
+          {movieList.map((el) => <MovieCard key={el.id} el={el} />)}
+          </ul>      
+        </div>
         
 
       </section>
