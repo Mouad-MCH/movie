@@ -2,9 +2,11 @@ import { useState, useEffect } from "react";
 import Search from "./Components/Search";
 import MovieCard from "./Components/MovieCard";
 import Spinner from "./Components/Spinner";
+import { updateSearchCount } from './appwrite.js'
 
 
-let API_Key= import.meta.env.API_KEY || "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJlOGM5NzE4Zjc1Zjg4NGIxNWQ0ZTEzOTQ0MDdlOGE5OCIsIm5iZiI6MTc2ODUyMjI2MS4xMDYsInN1YiI6IjY5Njk4MjE1ZTk1MWM3MjYzOGFmMDM3NiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.oIt24lfTy4wT5TAFbJ6FNANlgnPeTW63_cO89At22HM";
+
+const API_Key= import.meta.env.API_KEY;
 
 let API_BASE = `https://api.themoviedb.org/3`;
 
@@ -41,7 +43,7 @@ const App = () => {
 
       
     }catch(error) {
-      console.log(error);
+      console.error(error);
 
     }finally {
       setLoader(false)
@@ -49,13 +51,12 @@ const App = () => {
 
   }
 
-console.log(movieList);
 
 
 
   useEffect(() => {
 
-    fetchMovies(search)
+    fetchMovies(search);
    
   }, [search])
 
@@ -81,7 +82,7 @@ console.log(movieList);
         {
           loader ?
           <Spinner />
-          : console.log("hello")
+          : ""
         }
 
         <div className="all-movies">
