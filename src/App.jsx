@@ -2,11 +2,12 @@ import { useState, useEffect } from "react";
 import Search from "./Components/Search";
 import MovieCard from "./Components/MovieCard";
 import Spinner from "./Components/Spinner";
-import { updateSearchCount } from './appwrite.js'
+import { updateSearchCount } from './appwrite.js';
 
 
 
-const API_Key= import.meta.env.API_KEY;
+const API_Key= import.meta.env.VITE_API_KEY;
+
 
 let API_BASE = `https://api.themoviedb.org/3`;
 
@@ -57,6 +58,7 @@ const App = () => {
   useEffect(() => {
 
     fetchMovies(search);
+
    
   }, [search])
 
