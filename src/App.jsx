@@ -37,14 +37,24 @@ const App = () => {
       ? `${API_BASE}/search/movie?query=${encodeURIComponent(query)}`
       : `${API_BASE}/discover/movie?sort_by=popularity.desc`
 
-      const response = await fetch(url , API_option)
+      const response = await fetch(url , API_option);
+
+      if(!response.ok) {
+        throw new Error("Failed to fetch movies");
+      }
       
-      let data = await response.json()
+      let data = await response.json();
+
+      if(data.Response === 'False') {
+        setMessageError(data.Error || 'Failed to fetch movies');
+      }
+
       setMovieList(data.results || [])
 
       
     }catch(error) {
       console.error(error);
+      setMessageError('Error fetching movies. Please try again later.')
 
     }finally {
       setLoader(false)
@@ -86,6 +96,8 @@ const App = () => {
           <Spinner />
           : ""
         }
+
+
 
         <div className="all-movies">
           <ul>
