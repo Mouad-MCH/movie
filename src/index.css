@@ -40,7 +40,7 @@
     background: #030014;
   }
 
-  
+
   main {
     @apply min-h-screen relative;
   }
@@ -54,19 +54,23 @@
   }
 
   header {
-    @apply  flex flex-col items-center mb-10;
+    @apply flex flex-col items-center mb-10;
 
     img {
       @apply max-md:w-100;
     }
   }
 
+
+  .tranding_section {
+    @apply w-full flex items-center flex-wrap  px-2 justify-center mb-4 gap-5;
+  }
 }
 
 
 @layer components {
   .pattern {
-    @apply bg-hero-pattern h-screen w-full bg-center bg-cover absolute z-0 ;
+    @apply bg-hero-pattern h-screen w-full bg-center bg-cover absolute z-0;
   }
 
 
@@ -75,10 +79,10 @@
   }
 
   .search {
-    @apply mt-5 bg-dark-100 rounded-lg md:w-150 w-full h-15 p-5 flex items-center gap-4 ;
+    @apply mt-5 bg-dark-100 rounded-lg md:w-150 w-full h-15 p-5 flex items-center gap-4;
 
     & img {
-      @apply w-5 ;
+      @apply w-5;
     }
 
     & input {
@@ -92,10 +96,10 @@
 
 
   .all-movies {
-    @apply w-full cursor-pointer lg:px-10 2xl:px-40 ;
+    @apply w-full cursor-pointer lg:px-10 2xl:px-40;
 
     & ul {
-      @apply grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3;  
+      @apply grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3;
     }
 
     & img {
@@ -114,7 +118,7 @@
       }
 
       & .rating {
-        @apply flex gap-1  w-fit h-fit;
+        @apply flex gap-1 w-fit h-fit;
 
         & img {
           @apply w-5;
@@ -126,7 +130,21 @@
   }
 
   .movie-card {
-     @apply p-4 bg-dark-100 rounded-xl;
+    @apply p-4 bg-dark-100 rounded-xl;
+  }
+
+  .tranding {
+    @apply flex items-center -space-x-6 font-serif;
+
+    span {
+      -webkit-text-stroke: 2px #6b7280;
+      color: transparent;
+      @apply text-[140px] font-extrabold text-clip;
+    }
+
+    img {
+      @apply max-h-50 rounded-lg z-10;
+    }
   }
 
 }
