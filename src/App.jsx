@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import Search from "./Components/Search";
 import MovieCard from "./Components/MovieCard";
 import Spinner from "./Components/Spinner";
-// import { updateSearchCount } from './appwrite.js';
-import Trandings from "./Components/Trandings";
+import { getTrendingMovies, updateSearchCount } from './appwrite.js';
+import { useDebounce } from "react-use";
 
 
 const API_Key = import.meta.env.VITE_API_KEY;
@@ -25,7 +25,11 @@ const App = () => {
   const [messageError, setMessageError] = useState('');
   const [movieList, setMovieList] = useState([]);
   const [loader, setLoader] = useState(false);
+  const [debounceSearchTerm, setDebounceSearchTerm] = useState('');
+  const [trendingMovies, setTrendingMovies] = useState([]);
 
+
+  useDebounce(() => setDebounceSearchTerm(search), 500, [search]);
 
   const fetchMovies = async (query = '') => {
 
@@ -51,6 +55,10 @@ const App = () => {
 
       setMovieList(data.results || []);
 
+      if(query && data.results.length > 0) {
+        await updateSearchCount(query, data.results[0])
+      }
+
       setMessageError('');
 
     } catch (error) {
@@ -63,16 +71,30 @@ const App = () => {
 
   }
 
+  const loadTrendingMovies = async () => {
+    try {
+
+      const movies = await getTrendingMovies();
+
+      setTrendingMovies(movies);
+
+    }catch(error) {
+      console.error(`Error fetching tranding movies: ${error}`);
+    }
+  }
+
 
 
 
   useEffect(() => {
 
-    fetchMovies(search);
+    fetchMovies(debounceSearchTerm);
 
+  }, [debounceSearchTerm])
 
-  }, [search])
-
+  useEffect(() => {
+    loadTrendingMovies()
+  }, [])
 
   return (
     <main>
@@ -88,13 +110,22 @@ const App = () => {
 
       </header>
 
-      <section className="tranding_section">
-        <Trandings number={1} poster={"/No-Poster.png"} />
-        <Trandings number={2} poster={"/No-Poster.png"} />
-        <Trandings number={3} poster={"/No-Poster.png"} />
-        <Trandings number={4} poster={"/No-Poster.png"} />
-        <Trandings number={5} poster={"/No-Poster.png"} />
-      </section>
+
+      {trendingMovies.length > 0 && (
+        <section className="trending">
+          <h2>Tranding Movies</h2>
+
+          <ul>
+            {trendingMovies.map((movie, index) => (
+              <li key={movie.$id}>
+                <p>{index + 1}</p>
+                <img src={movie.poster_url} alt={movie}/>
+              </li>
+            ))}
+          </ul>
+
+        </section>
+      )}
 
       <section className="section">
         <h2 className="mb-5">All movies</h2>
