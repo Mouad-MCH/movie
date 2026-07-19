@@ -1,16 +1,87 @@
-# React + Vite
+# Movie App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite web app for discovering and searching movies, powered by [The Movie Database (TMDB)](https://www.themoviedb.org/) API. Search results and trending movies (ranked by search popularity) are tracked using [Appwrite](https://appwrite.io/) as a backend.
 
-Currently, two official plugins are available:
+![Movie App preview](public/680shots_so.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Browse popular movies, sorted by popularity
+- Search for movies by title with debounced input (no request spam while typing)
+- Trending section showing the top 5 most-searched movies, backed by an Appwrite database
+- Loading and error states while fetching data
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- [React 19](https://react.dev/)
+- [Vite 7](https://vite.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Appwrite](https://appwrite.io/) (database for trending search tracking)
+- [react-use](https://github.com/streamich/react-use) (`useDebounce`)
+- [TMDB API](https://developer.themoviedb.org/) (movie data)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+### Prerequisites
+
+- Node.js installed
+- A [TMDB API key](https://developer.themoviedb.org/docs/getting-started)
+- An [Appwrite](https://appwrite.io/) project with a database and a collection for storing search counts
+
+### Installation
+
+```bash
+npm install
+```
+
+### Environment Variables
+
+Create a `.env` file in the project root with the following variables:
+
+```
+VITE_API_KEY=your_tmdb_api_key
+VITE_APPWRITE_PROJECT_ID=your_appwrite_project_id
+VITE_APPWRITE_PROJECT_NAME=your_appwrite_project_name
+VITE_APPWRITE_ENDPOINT=your_appwrite_endpoint
+VITE_APPWRITE_DATABASE_ID=your_appwrite_database_id
+VITE_APPWRITE_TABLE_ID=your_appwrite_collection_id
+```
+
+Your Appwrite collection should have documents with the following attributes:
+
+| Attribute    | Type   | Description                          |
+| ------------ | ------ | ------------------------------------- |
+| `searchTerm` | string | The search query typed by the user   |
+| `count`      | number | Number of times this term was searched |
+| `movie_id`   | number | TMDB id of the first matching movie  |
+| `poster_url` | string | Poster image URL of the first match  |
+
+### Running the App
+
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:5173` by default.
+
+### Other Scripts
+
+```bash
+npm run build    # Build for production
+npm run preview  # Preview the production build
+npm run lint     # Run ESLint
+```
+
+## Project Structure
+
+```
+src/
+├── App.jsx                  # Main app: search, movie list, trending section
+├── appwrite.js               # Appwrite client + search tracking logic
+├── Components/
+│   ├── Search.jsx            # Search input
+│   ├── MovieCard.jsx         # Movie card display
+│   └── Spinner.jsx           # Loading spinner
+├── index.css
+└── main.jsx
+```
